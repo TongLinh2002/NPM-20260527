@@ -1,0 +1,64 @@
+{
+  "hash": "0918fa2c",
+  "configHash": "50e93fb9",
+  "lockfileHash": "0f0d3a02",
+  "browserHash": "fd2b3d6e",
+  "optimized": {
+    "@base-ui/react/merge-props": {
+      "src": "../../node_modules/@base-ui/react/esm/merge-props/index.js",
+      "file": "@base-ui_react_merge-props.js",
+      "fileHash": "6d34a213",
+      "needsInterop": false
+    },
+    "@base-ui/react/use-render": {
+      "src": "../../node_modules/@base-ui/react/esm/use-render/index.js",
+      "file": "@base-ui_react_use-render.js",
+      "fileHash": "fce92649",
+      "needsInterop": false
+    },
+    "class-variance-authority": {
+      "src": "../../node_modules/class-variance-authority/dist/index.mjs",
+      "file": "class-variance-authority.js",
+      "fileHash": "23ec49ad",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "f829de40",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../node_modules/react-router-dom/dist/index.mjs",
+      "file": "react-router-dom.js",
+      "fileHash": "9b83d91d",
+      "needsInterop": false
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "fbf62c20",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "b11c5df2",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "merge-props-CugWwp_i": {
+      "file": "merge-props-CugWwp_i.js",
+      "isDynamicEntry": false
+    },
+    "react-CoTh1R2n": {
+      "file": "react-CoTh1R2n.js",
+      "isDynamicEntry": false
+    },
+    "react-dom-DWSBsIl4": {
+      "file": "react-dom-DWSBsIl4.js",
+      "isDynamicEntry": false
+    }
+  }
+}

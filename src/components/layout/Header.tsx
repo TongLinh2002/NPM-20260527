@@ -8,6 +8,7 @@ const gradientBorderStyle: React.CSSProperties = {
   borderRadius: '200px',
   padding: '2px',
   display: 'inline-flex',
+  flexShrink: 0,
   boxShadow:
     '0px 5px 10px 0px rgba(94,212,255,0.15), 0px 18px 18px 0px rgba(94,212,255,0.13), 0px 41px 25px 0px rgba(94,212,255,0.08), 0px 74px 28px 0px rgba(94,212,255,0.02)',
 }
@@ -17,9 +18,9 @@ const gradientFillStyle: React.CSSProperties = {
   borderRadius: '200px',
   display: 'inline-flex',
   alignItems: 'center',
-  gap: '8px',
-  padding: '10px 22px',
-  fontSize: '16px',
+  gap: 'clamp(6px, 0.55vw, 10px)',
+  padding: 'clamp(8px, 0.75vw, 14px) clamp(16px, 1.6vw, 28px)',
+  fontSize: 'clamp(13px, 1.1vw, 20px)',
   fontWeight: 500,
   color: '#1B3366',
   cursor: 'pointer',
@@ -27,72 +28,97 @@ const gradientFillStyle: React.CSSProperties = {
 }
 
 export default function Header() {
+  const titleFontSize = 'clamp(26px, 3vw, 52px)'
+
   return (
     <header
       className="flex items-center justify-between px-6 z-10 shrink-0"
       style={{
-        height: '84px',
+        height: 'clamp(72px, 6vw, 110px)',
         background: '#EDF2FD',
         boxShadow: '0px 7px 22px 0px #D7DEF5',
-        borderRadius: '0px',
       }}
     >
-      <div className="flex items-center gap-3">
+      {/* Left: logo + title */}
+      <div className="flex items-center" style={{ gap: 'clamp(8px, 1vw, 20px)' }}>
         <img
           src={logoImg}
           alt="COMPAL NEXT"
-          className="h-[70px] w-auto shrink-0"
-          style={{ imageRendering: 'auto', transform: 'translateZ(0)', backfaceVisibility: 'hidden' }}
+          style={{
+            height: 'clamp(54px, 5.5vw, 100px)',
+            width: 'auto',
+            flexShrink: 0,
+          }}
         />
-        <div>
-          {/* Wrapper dùng position relative để chồng 2 layer text */}
-          <div style={{ position: 'relative', width: '180px', height: '46px' }}>
-            {/* Layer 1: text-shadow (white outline + blue glow) */}
-            <div
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+          {/* MPM-PCT two-layer gradient text */}
+          <div style={{ position: 'relative', display: 'inline-block', lineHeight: 1.15 }}>
+            {/* Layer 1: shadow outline */}
+            <span
               aria-hidden="true"
               style={{
-                position: 'absolute', inset: 0,
+                position: 'absolute',
+                inset: 0,
                 fontFamily: '"Open Sans", sans-serif',
                 fontWeight: 'bold',
-                fontSize: '38px',
-                lineHeight: '46px',
+                fontSize: titleFontSize,
                 color: 'transparent',
-                textShadow: '0px 4px 4px rgba(14,87,208,0.4), 0px 1px 0px #FFFFFF, 1px 0px 0px #FFFFFF, 1px 1px 0px #FFFFFF, -1px 1px 0px #FFFFFF, 1px -1px 0px #FFFFFF, -1px -1px 0px #FFFFFF',
+                textShadow:
+                  '0px 4px 4px rgba(14,87,208,0.4), 0px 1px 0px #FFFFFF, 1px 0px 0px #FFFFFF, 1px 1px 0px #FFFFFF, -1px 1px 0px #FFFFFF, 1px -1px 0px #FFFFFF, -1px -1px 0px #FFFFFF',
                 userSelect: 'none',
+                whiteSpace: 'nowrap',
               }}
             >
               MPM-PCT
-            </div>
-            {/* Layer 2: gradient text on top */}
-            <div
+            </span>
+            {/* Layer 2: gradient fill */}
+            <span
               style={{
-                position: 'absolute', inset: 0,
                 fontFamily: '"Open Sans", sans-serif',
                 fontWeight: 'bold',
-                fontSize: '38px',
-                lineHeight: '46px',
+                fontSize: titleFontSize,
                 background: 'linear-gradient(249.67deg, #ADE0F4 0%, #3D7AEF 54%, #3D7AEF 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
+                whiteSpace: 'nowrap',
               }}
             >
               MPM-PCT
-            </div>
+            </span>
           </div>
-          <div className="text-slate-400 text-[15px]">MPM program control tower</div>
+          <div
+            style={{
+              color: '#94a3b8',
+              fontSize: 'clamp(10px, 1vw, 18px)',
+              whiteSpace: 'nowrap',
+              marginTop: '2px',
+            }}
+          >
+            MPM program control tower
+          </div>
         </div>
       </div>
-      <div className="flex items-center gap-3">
+
+      {/* Right: buttons */}
+      <div className="flex items-center" style={{ gap: 'clamp(6px, 0.6vw, 12px)' }}>
         <div style={gradientBorderStyle}>
           <div style={gradientFillStyle}>
-            <img src={avatarImg} alt="管理員" className="w-5 h-5" />
+            <img
+              src={avatarImg}
+              alt="管理員"
+              style={{ width: 'clamp(16px, 1.35vw, 24px)', height: 'clamp(16px, 1.35vw, 24px)' }}
+            />
             管理員
           </div>
         </div>
         <div style={gradientBorderStyle}>
           <div style={gradientFillStyle}>
-            <img src={logoutImg} alt="登出" className="w-5 h-5" />
+            <img
+              src={logoutImg}
+              alt="登出"
+              style={{ width: 'clamp(16px, 1.35vw, 24px)', height: 'clamp(16px, 1.35vw, 24px)' }}
+            />
             登出
           </div>
         </div>

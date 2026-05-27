@@ -1,59 +1,17 @@
-import { Fragment } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
+import { fetchSummaryData } from '@/services/summaryService'
+import type { SummaryGroup } from '@/data/summaryData'
 
 const PHASES = [1, 2, 3, 4, 5, 6, 7, 8] as const
 
-interface SummaryRow {
-  name: string
-  phases: number[]
-  odmFunctional: string
-}
-
-interface SummaryGroup {
-  group: string
-  rows: SummaryRow[]
-}
-
-const summaryData: SummaryGroup[] = [
-  {
-    group: 'NUDD',
-    rows: [
-      {
-        name: 'NUDD summary and update',
-        phases: [1, 2, 3, 4, 5, 6, 7, 8],
-        odmFunctional: 'Phase 1RD\nPhase2~8OPSPE/SQE',
-      },
-    ],
-  },
-  {
-    group: 'Supply chain',
-    rows: [
-      { name: 'Supply chain map', phases: [2, 7], odmFunctional: 'MPM/Sales' },
-      { name: 'Single/sole source summary', phases: [3, 4, 5, 6, 7, 8], odmFunctional: 'MPM/Sales' },
-    ],
-  },
-  {
-    group: 'Process capability',
-    rows: [
-      {
-        name: 'PFMEA & QC flow chart',
-        phases: [1, 2, 3, 4, 5, 6, 7, 8],
-        odmFunctional: 'OPS PE ME/EE',
-      },
-    ],
-  },
-  {
-    group: 'Build planning',
-    rows: [
-      { name: 'L3/L6 packaging validation plan', phases: [3, 4, 5], odmFunctional: 'MPM' },
-      { name: 'RTB checklist', phases: [3, 4, 5, 6, 7], odmFunctional: 'MPM' },
-      { name: 'Test plan', phases: [2, 3, 4, 5, 6, 7], odmFunctional: 'PE EE/TE' },
-      { name: 'FAI audit report', phases: [4, 5, 6], odmFunctional: 'OBE' },
-    ],
-  },
-]
-
 export default function SummaryTab() {
+  const [data, setData] = useState<SummaryGroup[]>([])
+
+  useEffect(() => {
+    fetchSummaryData().then(setData)
+  }, [])
+
   return (
     <div className="overflow-x-auto rounded-2xl overflow-hidden">
       <table className="w-full min-w-[960px]">
@@ -97,7 +55,7 @@ export default function SummaryTab() {
           </tr>
         </thead>
         <tbody>
-          {summaryData.map((group) => (
+          {data.map((group) => (
             <Fragment key={group.group}>
               <tr style={{ background: 'rgba(186,219,255,0.45)' }}>
                 <td colSpan={11} className="px-6 py-[9px] font-semibold text-slate-600" style={{ fontSize: '16px' }}>

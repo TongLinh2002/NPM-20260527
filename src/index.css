@@ -54,18 +54,20 @@
   *::-webkit-scrollbar {
     display: none;
   }
-  html, body {
+  html, body, #root {
     margin: 0;
     padding: 0;
+    width: 100%;
+    height: 100%;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
     background-color: #EEF4FF;
     overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     @apply text-foreground;
   }
   img {
-    image-rendering: -webkit-optimize-contrast;
     image-rendering: auto;
-    transform: translateZ(0);
-    backface-visibility: hidden;
   }
 }
