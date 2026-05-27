@@ -21,7 +21,7 @@ const summaryData: SummaryGroup[] = [
       {
         name: 'NUDD summary and update',
         phases: [1, 2, 3, 4, 5, 6, 7, 8],
-        odmFunctional: 'Phase 1RD Phase2~8OPSPE/SQE',
+        odmFunctional: 'Phase 1RD\nPhase2~8OPSPE/SQE',
       },
     ],
   },
@@ -114,7 +114,7 @@ export default function SummaryTab() {
                       )}
                     </td>
                   ))}
-                  <td className="px-4 py-[12px] text-slate-500" style={{ fontSize: '15px' }}>{row.odmFunctional}</td>
+                  <td className="px-4 py-[12px] text-slate-500 whitespace-pre-line" style={{ fontSize: '15px' }}>{row.odmFunctional}</td>
                   <td className="px-4 py-[12px] text-center">
                     <Badge
                       variant="outline"
@@ -126,8 +126,9 @@ export default function SummaryTab() {
                         color: '#2563EB',
                         fontStyle: 'normal',
                         textTransform: 'none',
-                        borderColor: '#93C5FD',
-                        borderRadius: '8px',
+                        background: 'rgba(51,123,240,0.1)',
+                        border: '2px solid rgba(51,123,240,0.3)',
+                        borderRadius: '6px',
                       }}
                     >
                       待處理

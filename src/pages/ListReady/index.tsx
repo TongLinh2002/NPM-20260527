@@ -97,7 +97,7 @@ export default function ListReadyPage() {
         <div className="flex items-center gap-3 px-6 py-4 border-b border-slate-100">
           <span className="text-[17px] text-slate-600 font-medium">Project</span>
           <Select defaultValue="montu-gn1x">
-            <SelectTrigger className="w-48">
+            <SelectTrigger className="w-48 text-[17px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

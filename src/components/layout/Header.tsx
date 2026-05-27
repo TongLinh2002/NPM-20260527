@@ -41,7 +41,7 @@ export default function Header() {
         <img
           src={logoImg}
           alt="COMPAL NEXT"
-          className="h-[52px] w-auto shrink-0"
+          className="h-[70px] w-auto shrink-0"
           style={{ imageRendering: 'auto', transform: 'translateZ(0)', backfaceVisibility: 'hidden' }}
         />
         <div>
